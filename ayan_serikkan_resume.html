@@ -1,0 +1,663 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #6C63FF;
+    --accent2: #00D4AA;
+    --dark: #0A0A0F;
+    --card: #13131A;
+    --card2: #1A1A24;
+    --border: rgba(108,99,255,0.25);
+    --text: #F0F0F8;
+    --muted: rgba(240,240,248,0.5);
+    --tag-bg: rgba(108,99,255,0.15);
+    --tag-border: rgba(108,99,255,0.4);
+  }
+
+  body { background: transparent; }
+
+  .resume {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(108,99,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(108,99,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-glow {
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    top: -200px; right: -100px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGlow 8s ease-in-out infinite;
+  }
+  .bg-glow2 {
+    position: fixed;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,170,0.08) 0%, transparent 70%);
+    bottom: 100px; left: -100px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatGlow 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes floatGlow {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left { }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    border: 1px solid rgba(0,212,170,0.4);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    background: rgba(0,212,170,0.06);
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 0%, rgba(108,99,255,0.9) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .contact-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .contact-pill:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .contact-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* PHOTO */
+  .photo-box {
+    width: 140px; height: 140px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .photo-box:hover { border-color: var(--accent); }
+  .photo-box::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .photo-box:hover::before { opacity: 0.5; }
+  .photo-icon {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--tag-bg);
+    border: 1px dashed rgba(108,99,255,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-icon svg { opacity: 0.6; }
+  .photo-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .s1 { animation-delay: 0.1s; }
+  .s2 { animation-delay: 0.2s; }
+  .s3 { animation-delay: 0.3s; }
+  .s4 { animation-delay: 0.4s; }
+  .s5 { animation-delay: 0.5s; }
+  .s6 { animation-delay: 0.6s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* SUMMARY */
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 1.25rem 1.5rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-cat {
+    font-size: 10px;
+    color: var(--accent2);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 11px;
+    background: var(--tag-bg);
+    border: 1px solid var(--tag-border);
+    color: rgba(108,99,255,0.9);
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 16px; }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    cursor: pointer;
+  }
+  .exp-card:hover {
+    border-color: rgba(108,99,255,0.5);
+    background: var(--card2);
+    transform: translateX(4px);
+  }
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    gap: 1rem;
+  }
+
+  .exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .exp-period {
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.25);
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .exp-company {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .exp-bullets li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* PROJECTS */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .proj-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .proj-card:hover {
+    border-color: rgba(108,99,255,0.5);
+    transform: translateY(-3px);
+  }
+
+  .proj-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .proj-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  /* EXTRAS */
+  .extras {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .extra-pill {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .extra-pill:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: 1fr; }
+    .photo-box { width: 100px; height: 100px; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .content { padding: 2rem 1.25rem; }
+  }
+</style>
+
+<div class="resume">
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-glow2"></div>
+
+  <div class="content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-tag">Available for work</div>
+        <div class="hero-name">Ayan Serikkan</div>
+        <div class="hero-title">Middle Backend / Fullstack Developer — PHP Laravel + React</div>
+        <div class="hero-contacts">
+          <div class="contact-pill"><div class="contact-dot"></div>Almaty, Kazakhstan</div>
+          <div class="contact-pill"><div class="contact-dot" style="background:var(--accent2)"></div>+7 707 572 36 96</div>
+          <div class="contact-pill"><div class="contact-dot" style="background:var(--accent2)"></div>ayanserikkan2004@gmail.com</div>
+        </div>
+      </div>
+      <div class="photo-box" onclick="this.querySelector('input').click()">
+        <div class="photo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(108,99,255,0.8)" stroke-width="1.5">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="section s1">
+      <div class="section-header">
+        <div class="section-label">About</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="summary-text">
+        Backend / Fullstack Developer with 3+ years of experience building and maintaining scalable web applications using PHP (Laravel) and JavaScript (React, Next.js). Strong background in REST API design, database optimization, and system performance tuning. Experienced with Docker, Nginx, Redis, and RabbitMQ. Able to take ownership of features from development to deployment.
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section s2">
+      <div class="section-header">
+        <div class="section-label">Technical Skills</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-cat">Backend</div>
+          <div class="skill-items">
+            <span class="tag">PHP</span><span class="tag">Laravel</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-items">
+            <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">ES6+</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Databases</div>
+          <div class="skill-items">
+            <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">DevOps</div>
+          <div class="skill-items">
+            <span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">CI/CD</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Messaging</div>
+          <div class="skill-items">
+            <span class="tag">RabbitMQ</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Principles</div>
+          <div class="skill-items">
+            <span class="tag">REST API</span><span class="tag">OOP</span><span class="tag">SOLID</span><span class="tag">Linux</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section s3">
+      <div class="section-header">
+        <div class="section-label">Experience</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="exp-list">
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Fullstack Developer</div>
+            <div class="exp-period">Sep 2025 — Present</div>
+          </div>
+          <div class="exp-company">Narxoz University</div>
+          <ul class="exp-bullets">
+            <li>Developed and maintained corporate web apps using Laravel and React</li>
+            <li>Built RESTful APIs and integrated frontend with backend services</li>
+            <li>Implemented async processing with RabbitMQ and Redis — reduced task queue latency by ~40%</li>
+            <li>Optimized database queries, cutting average response time from 800ms to under 200ms</li>
+            <li>Configured Nginx: reverse proxy, HTTPS, caching, load balancing</li>
+            <li>Containerized apps with Docker, managed environments via docker-compose</li>
+            <li>Collaborated with Product, DevOps, and external partners</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Junior Backend Developer</div>
+            <div class="exp-period">Apr 2024 — Aug 2025</div>
+          </div>
+          <div class="exp-company">Nomad Standard Consulting</div>
+          <ul class="exp-bullets">
+            <li>Developed backend logic using Laravel framework</li>
+            <li>Designed and implemented RESTful APIs</li>
+            <li>Worked with React / Next.js for frontend integration</li>
+            <li>Optimized SQL queries and improved database performance</li>
+            <li>Applied OOP, SOLID, and clean code principles</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Backend Developer</div>
+            <div class="exp-period">Oct 2022 — May 2023</div>
+          </div>
+          <div class="exp-company">init.kz</div>
+          <ul class="exp-bullets">
+            <li>Developed web applications using Laravel</li>
+            <li>Built and tested API endpoints</li>
+            <li>Worked with MySQL and PostgreSQL databases</li>
+            <li>Fixed bugs, improved existing features, participated in code reviews</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">Programming Instructor</div>
+            <div class="exp-period">May 2023 — Nov 2023</div>
+          </div>
+          <div class="exp-company">Edukey.kz</div>
+          <ul class="exp-bullets">
+            <li>Taught PHP (Laravel), HTML/CSS, Python, and SQL</li>
+            <li>Created learning materials and practical assignments</li>
+            <li>Mentored students and conducted code reviews</li>
+          </ul>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-top">
+            <div class="exp-role">System Administrator (Intern)</div>
+            <div class="exp-period">Jun 2023 — Aug 2023</div>
+          </div>
+          <div class="exp-company">Rixos Borovoe</div>
+          <ul class="exp-bullets">
+            <li>Assisted in network monitoring and system configuration</li>
+            <li>Worked with Oracle databases and query optimization</li>
+            <li>Supported 1C systems. Received recommendation from IT department.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <div class="section s4">
+      <div class="section-header">
+        <div class="section-label">Projects</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-name">Narxoz Booking Platform</div>
+          <div class="proj-desc">Booking system for dormitories, services, and internal university processes. Role-based access and API integrations.</div>
+          <div class="skill-items">
+            <span class="tag">Laravel</span><span class="tag">React</span><span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+        <div class="proj-card">
+          <div class="proj-name">AI DevArchitect</div>
+          <div class="proj-desc">Diploma project — a web platform for assisting in software architecture design, built with modern web technologies and AI integration.</div>
+          <div class="skill-items">
+            <span class="tag">AI Integration</span><span class="tag">Web Platform</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL -->
+    <div class="section s5">
+      <div class="section-header">
+        <div class="section-label">Additional</div>
+        <div class="section-line"></div>
+      </div>
+      <div class="extras">
+        <div class="extra-pill">Works independently and in teams</div>
+        <div class="extra-pill">Experience mentoring developers</div>
+        <div class="extra-pill">Open to remote / hybrid</div>
+        <div class="extra-pill">Almaty, Kazakhstan</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function loadPhoto(event, box) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    box.style.padding = '0';
+    box.innerHTML = '<img src="' + e.target.result + '" style="width:100%;height:100%;object-fit:cover;border-radius:14px;" />';
+  };
+  reader.readAsDataURL(file);
+}
+</script>
